@@ -1,0 +1,409 @@
+{
+  "schema_version": 2,
+  "design_version": "D1.1",
+  "status": "implementation_spec_not_executed",
+  "model": {
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_context_tokens": 8192,
+    "max_new_tokens_per_call": 512,
+    "max_new_tokens_final_answer": 1024,
+    "max_new_tokens_judge": 256
+  },
+  "common": {
+    "global_budgets": [
+      8192,
+      16384,
+      32768
+    ],
+    "default_budget": 16384,
+    "inference_batch_size": 1,
+    "gpu_replicas_max_total": 3,
+    "episode_child_concurrency": 1,
+    "default_root_depth": 0,
+    "recursive_max_depth": 6,
+    "fixed_depth_baseline_max_depth": 3,
+    "max_children_per_delegation": 3,
+    "reserve_fraction": 0.2,
+    "weight_rule": "max(1, model_estimated_remaining_atomic_steps)",
+    "max_actions_in_one_model_response": 4,
+    "retry_transient_request_max": 1,
+    "repetitions": 1,
+    "run_seed": 20261130,
+    "note_tokens_max": 2048,
+    "subtask_description_tokens_max": 512,
+    "subtask_return_tokens_max": 512
+  },
+  "methods": {
+    "S": {
+      "max_depth": 0,
+      "authorization": "global_pool"
+    },
+    "L": {
+      "max_depth": 1,
+      "authorization": "global_pool"
+    },
+    "D": {
+      "max_depth": 3,
+      "authorization": "global_pool"
+    },
+    "P": {
+      "max_depth": 6,
+      "authorization": "global_pool"
+    },
+    "E": {
+      "max_depth": 6,
+      "authorization": "uniform",
+      "reserve_fraction": 0.2,
+      "recycle": true
+    },
+    "A": {
+      "max_depth": 6,
+      "authorization": "difficulty_weighted",
+      "reserve_fraction": 0.2,
+      "recycle": true
+    },
+    "A-no-return": {
+      "base": "A",
+      "recycle": false
+    },
+    "A-no-reserve": {
+      "base": "A",
+      "reserve_fraction": 0
+    },
+    "A-uniform": {
+      "base": "A",
+      "authorization": "uniform"
+    }
+  },
+  "synthetic": {
+    "name": "SyntheticCraft-D1",
+    "strata": [
+      {
+        "depth": 2,
+        "width": 2,
+        "heterogeneity": 1
+      },
+      {
+        "depth": 2,
+        "width": 2,
+        "heterogeneity": 4
+      },
+      {
+        "depth": 2,
+        "width": 3,
+        "heterogeneity": 1
+      },
+      {
+        "depth": 2,
+        "width": 3,
+        "heterogeneity": 4
+      },
+      {
+        "depth": 4,
+        "width": 2,
+        "heterogeneity": 1
+      },
+      {
+        "depth": 4,
+        "width": 2,
+        "heterogeneity": 4
+      },
+      {
+        "depth": 4,
+        "width": 3,
+        "heterogeneity": 1
+      },
+      {
+        "depth": 4,
+        "width": 3,
+        "heterogeneity": 4
+      }
+    ],
+    "per_sample_seed_rule": "int.from_bytes(SHA256(UTF8(full_key)).digest(), byteorder=\"big\")",
+    "rng": "numpy.PCG64",
+    "uniform_demands": {
+      "2": [
+        5,
+        5
+      ],
+      "3": [
+        6,
+        6,
+        6
+      ]
+    },
+    "heterogeneous_demands": {
+      "2": [
+        8,
+        2
+      ],
+      "3": [
+        12,
+        3,
+        3
+      ]
+    },
+    "initial_inventory": "empty",
+    "primitive_get_quantity_allowed": true,
+    "craft_output_per_action": 1,
+    "seed_derivation": {
+      "namespace": "D1.1",
+      "key_template": "D1.1|{unit_id}|{split}|D{D}|W{W}|H{H}|{j:04d}",
+      "split_values": [
+        "dev",
+        "test"
+      ],
+      "hash": "SHA-256",
+      "digest_bytes": 32,
+      "integer_byteorder": "big",
+      "rng": "numpy.random.Generator(numpy.random.PCG64(seed))",
+      "all_instance_random_draws_from_this_rng": true
+    }
+  },
+  "units": {
+    "U1": {
+      "formal_M": 160,
+      "development_count": 40,
+      "formal_per_stratum": 20,
+      "development_per_stratum": 5,
+      "pilot_n": 8,
+      "pilot_ids": [
+        "U1-dev-D2-W2-H1-0001",
+        "U1-dev-D2-W2-H4-0001",
+        "U1-dev-D2-W3-H1-0001",
+        "U1-dev-D2-W3-H4-0001",
+        "U1-dev-D4-W2-H1-0001",
+        "U1-dev-D4-W2-H4-0001",
+        "U1-dev-D4-W3-H1-0001",
+        "U1-dev-D4-W3-H4-0001"
+      ],
+      "decomposition": "fixed",
+      "methods": [
+        "S",
+        "L",
+        "D",
+        "P",
+        "E",
+        "A"
+      ],
+      "formal_budgets": [
+        8192,
+        16384,
+        32768
+      ],
+      "pilot_budgets": [
+        8192,
+        32768
+      ],
+      "formal_runs": 2880,
+      "pilot_runs": 96
+    },
+    "U3": {
+      "formal_M": 80,
+      "development_count": 24,
+      "formal_per_stratum": 10,
+      "development_per_stratum": 3,
+      "pilot_n": 8,
+      "pilot_ids": [
+        "U3-dev-D2-W2-H1-0001",
+        "U3-dev-D2-W2-H4-0001",
+        "U3-dev-D2-W3-H1-0001",
+        "U3-dev-D2-W3-H4-0001",
+        "U3-dev-D4-W2-H1-0001",
+        "U3-dev-D4-W2-H4-0001",
+        "U3-dev-D4-W3-H1-0001",
+        "U3-dev-D4-W3-H4-0001"
+      ],
+      "decomposition": "fixed",
+      "methods": [
+        "A",
+        "A-no-return",
+        "A-no-reserve",
+        "A-uniform"
+      ],
+      "formal_budgets": [
+        8192,
+        16384,
+        32768
+      ],
+      "pilot_budgets": [
+        8192,
+        32768
+      ],
+      "formal_runs": 960,
+      "pilot_runs": 64
+    },
+    "U4": {
+      "formal_M": 80,
+      "development_count": 24,
+      "formal_per_stratum": 10,
+      "development_per_stratum": 3,
+      "pilot_n": 8,
+      "pilot_ids": [
+        "U4-dev-D2-W2-H1-0001",
+        "U4-dev-D2-W2-H4-0001",
+        "U4-dev-D2-W3-H1-0001",
+        "U4-dev-D2-W3-H4-0001",
+        "U4-dev-D4-W2-H1-0001",
+        "U4-dev-D4-W2-H4-0001",
+        "U4-dev-D4-W3-H1-0001",
+        "U4-dev-D4-W3-H4-0001"
+      ],
+      "decomposition": "autonomous",
+      "methods": [
+        "S",
+        "L",
+        "D",
+        "P",
+        "E",
+        "A"
+      ],
+      "formal_budgets": [
+        8192,
+        16384,
+        32768
+      ],
+      "pilot_budgets": [
+        16384
+      ],
+      "reversed_sibling_order_methods": [
+        "P",
+        "E",
+        "A"
+      ],
+      "noise_methods": [
+        "A"
+      ],
+      "robustness_budget": 16384,
+      "noise_multipliers": [
+        0.5,
+        2
+      ],
+      "formal_runs": 1760,
+      "pilot_runs": 80
+    },
+    "U2": {
+      "formal_M": 250,
+      "development_count": 60,
+      "pilot_n": 13,
+      "pilot_id_materialization": "deterministic rules in fanoutqa; real dataset not bundled; do not invent IDs",
+      "methods": [
+        "S",
+        "L",
+        "D",
+        "P",
+        "E",
+        "A"
+      ],
+      "formal_budgets": [
+        8192,
+        16384,
+        32768
+      ],
+      "pilot_budgets": [
+        8192,
+        32768
+      ],
+      "formal_runs": 4500,
+      "pilot_runs": 156,
+      "decomposition": "autonomous",
+      "data_pair_id": "fanoutqa-corrected2026-07__wiki2023-09"
+    }
+  },
+  "fanoutqa": {
+    "development_filename": "fanout-final-dev.json",
+    "source_expected_unique_count": 310,
+    "difficulty_stratum_sizes": [
+      103,
+      103,
+      104
+    ],
+    "development_per_stratum": [
+      20,
+      20,
+      20
+    ],
+    "formal_per_stratum": [
+      83,
+      83,
+      84
+    ],
+    "split_rank_prefix": "U2-split-12001|",
+    "pilot_rank_prefix": "U2-pilot-12003|",
+    "pilot_per_stratum": [
+      5,
+      4,
+      4
+    ],
+    "chunk_characters": 1024,
+    "max_return_chunks": 4,
+    "returned_chunk_total_tokens_max": 2048,
+    "title_search_results": 10,
+    "allow_live_fallback": false,
+    "judge_correct_labels": [
+      "B",
+      "C",
+      "E"
+    ],
+    "audit_n": 60,
+    "audit_rank_prefix": "U2-audit-12005|",
+    "question_repository": "https://github.com/zhudotexe/fanoutqa",
+    "question_revision": "989f4c40d9deea1ecb0897d7a17a9c0fe20d5c33",
+    "question_path": "fanoutqa/data/fanout-final-dev.json",
+    "question_url": "https://raw.githubusercontent.com/zhudotexe/fanoutqa/989f4c40d9deea1ecb0897d7a17a9c0fe20d5c33/fanoutqa/data/fanout-final-dev.json",
+    "question_release_note": "official July 2026 answer corrections based on September 2023 local Wikipedia; README lines 19-22",
+    "data_pair_id": "fanoutqa-corrected2026-07__wiki2023-09",
+    "corpus": {
+      "archive": "wikipedia_en_all_nopic_2023-09.zim",
+      "archive_month": "2023-09",
+      "url": "https://datasets.mechanus.zhu.codes/fanoutqa/wikipedia_en_all_nopic_2023-09.zim",
+      "service": "kiwix-serve",
+      "kiwix_tools_version_initial": "3.8.2",
+      "service_base": "http://127.0.0.1:8888",
+      "book_name": "wikipedia_en_all_nopic_2023-09",
+      "search_index": "ZIM bundled full-text index; not multistream offsets",
+      "hash_recorded_after_actual_acquisition": true
+    },
+    "candidate_search": {
+      "backend": "kiwix_builtin_fulltext",
+      "top_k": 10,
+      "tool_name": "search_articles",
+      "query_source": "current search_articles.query",
+      "allow_gold_article_pool": false
+    },
+    "passage_search": {
+      "backend": "BM25+",
+      "scope": "one selected candidate article from the same snapshot",
+      "tool_name": "read_article",
+      "query_source": "current read_article.query",
+      "chunk_characters": 1024,
+      "max_return_chunks": 4,
+      "returned_chunk_total_tokens_max": 2048,
+      "tie_break": "source chunk index ascending"
+    },
+    "article_locator_fields": [
+      "archive_sha256",
+      "book_name",
+      "article_href",
+      "content_sha256",
+      "chunk_index"
+    ]
+  },
+  "optional_extensions": {
+    "enabled": false,
+    "U3_reserve_fractions": [
+      0.1,
+      0.3
+    ],
+    "U4_noise_multipliers": [
+      0.25,
+      4
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+你是独立agent语义复核者，评价材料ZIP中20条中性ID。仅使用材料，不访问网络/当前事实，不推测方法、预算或原评分。不执行实验、不生成新的候选答案。本次是agent评价，不能写成人工盲审。
+依据冻结参考答案，忽略风格语法标点比较事实。尺度沿用A-F：A=一致但缺失必要事实的子集；B=一致且完整的超集；C=相同事实；D=事实冲突；E=差别不影响事实正确性；F=不回答/无效（包括只有budget_exhausted）。B/C/E记1，A/D/F记0，不因候选很长而默认正确。明确枚举题必须覆盖必要成员；额外错误事实判D。参考与2023-09快照可能存在差异时，不用当前知识补写，记录snapshot_conflict或uncertain。参考是评分依据，快照证据用于指出争议而非更改原标准。
+逐条阅读完整question/reference/candidate。reference_support是冻结参考分解，observed_tool_evidence是原轨迹同快照检索反馈，未检索到不代表参考错误。证据不足仍给最有依据的A-F及不确定性，不省略任何ID。引用JSON文件名及字段路径或T编号；不能将参考中的Wikipedia revid冒称为ZIM revision。保留所有负结果。
+唯一业务输出结果.txt，UTF-8；内容必须是纯JSON对象，格式 {"evaluation_type":"independent_agent","results":[{"neutral_id":"R001","label":"A","score":0,"reason":"具体事实判断中文说明","evidence":["R001.json:reference..."],"uncertainty":"none|reference_ambiguity|snapshot_conflict|insufficient_evidence"}],"limitations":["..."]}。results包含本批所有20个ID各一次，不包含其他ID；不得输出Markdown围栏。无需声明原模型一致性，因为你看不到原标签。

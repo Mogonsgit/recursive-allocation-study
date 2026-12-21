@@ -1,0 +1,12 @@
+{
+  "study": "R00-U2",
+  "driver_revision": "7bfe92e72fa9489dbf6bf1da30843fc8bb87e919",
+  "platform_revision": "7bfe92e72fa9489dbf6bf1da30843fc8bb87e919",
+  "entry": "D1/budget_tree/experiment.py",
+  "settings": "D1/configs/design-D1.1.json",
+  "prompt_sources": [
+    "prompts/D1.json"
+  ],
+  "records": [],
+  "paper_selection": "U2 test, S/P/E/A only, all three budgets, no perturbations."
+}

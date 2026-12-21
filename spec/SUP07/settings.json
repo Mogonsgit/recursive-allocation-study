@@ -1,0 +1,24 @@
+{
+  "experiment_id": "R02-SUP-07",
+  "commit": "6113a854ddabfd0827208ce6d63e922576fa2c14",
+  "model": {
+    "id": "Qwen/Qwen3-14B",
+    "revision": "d2bb60f543670a542437324bd0da68c6071b7b4e",
+    "tokenizer_revision": "d2bb60f543670a542437324bd0da68c6071b7b4e",
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_context_tokens": 8192,
+    "max_new_tokens_judge": 256
+  },
+  "expected": {
+    "validation_questions": 13,
+    "validation": 26,
+    "formal_questions": 250,
+    "formal": 1000
+  },
+  "retry": "at most once, technical only, original parser",
+  "initial_token_cap": 8404992,
+  "seed": 20261130,
+  "bootstrap": 10000
+}

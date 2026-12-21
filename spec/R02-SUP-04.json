@@ -1,0 +1,18 @@
+{
+  "study": "R02-SUP-04",
+  "driver_revision": "8eae89e14c4f6a9400df379a088395b979a1002f",
+  "platform_revision": "e47d71b2dd245d69810d76deb47831aa1de5b5f8",
+  "entry": "SUP04/sup04.py",
+  "settings": "SUP04/settings.json",
+  "prompt_sources": [
+    "prompts/shared.json",
+    "prompts/SUP04.json"
+  ],
+  "records": [
+    "SUP04/formal-matrix.json",
+    "SUP04/model14.json",
+    "SUP04/selection.csv",
+    "SUP04/validation-matrix.json"
+  ],
+  "paper_selection": "All 2560 test cells including 320 historical links. Sensitivity excludes index 0001 per stratum."
+}

@@ -1,0 +1,9 @@
+{
+  "revision": "d2bb60f543670a542437324bd0da68c6071b7b4e",
+  "resources": {
+    "path": "${ROOT}/models/Qwen3-14B/revisions/d2bb60f543670a542437324bd0da68c6071b7b4e",
+    "revision": "d2bb60f543670a542437324bd0da68c6071b7b4e",
+    "tokenizer_revision": "d2bb60f543670a542437324bd0da68c6071b7b4e",
+    "resource_manifest_sha256": "f8036cb7b10cbfafe251eacf724bce0821e68a3f39c8e5d39462a0e65d788db9"
+  }
+}

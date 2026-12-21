@@ -1,0 +1,17 @@
+[
+  {
+    "file": "SUP02/sup02.py",
+    "line": 35,
+    "template_source": "EXAMPLE = 'Quantity example: get with count=5 obtains five primitive units. A craft action produces only one unit even if count=5 is present. To obtain five crafted units, issue five separate craft actions across responses; each response still allows at most four actions. Check the inventory returned after every action. Extra count fields never create extra crafted units.'"
+  },
+  {
+    "file": "SUP02/sup02.py",
+    "line": 50,
+    "template_source": "def tools(condition):\n    if condition not in ['I0','I1']: raise ValueError(condition)\n    if TOOLS.count(ANCHOR)!=1: raise RuntimeError('Original prompt anchor changed')\n    return TOOLS if condition=='I0' else TOOLS.replace(ANCHOR,ANCHOR+'\\n'+EXAMPLE)"
+  },
+  {
+    "file": "SUP02/sup02.py",
+    "line": 61,
+    "template_source": "def prompt(self,*a,**kw):\n        messages=super().prompt(*a,**kw)\n        if not messages[0]['content'].startswith(TOOLS): raise RuntimeError('prompt drift')\n        messages[0]['content']=tools(self.interface_condition)+messages[0]['content'][len(TOOLS):]\n        return messages"
+  }
+]

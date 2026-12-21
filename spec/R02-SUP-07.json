@@ -1,0 +1,16 @@
+{
+  "study": "R02-SUP-07",
+  "driver_revision": "6113a854ddabfd0827208ce6d63e922576fa2c14",
+  "platform_revision": "e47d71b2dd245d69810d76deb47831aa1de5b5f8",
+  "entry": "SUP07/sup07.py",
+  "settings": "SUP07/settings.json",
+  "prompt_sources": [
+    "prompts/shared.json",
+    "prompts/SUP07.json"
+  ],
+  "records": [
+    "SUP07/formal-matrix.json",
+    "SUP07/selection.csv"
+  ],
+  "paper_selection": "phase=formal only, 1000 frozen R00-U2 answers at 32768, including one missing second score."
+}

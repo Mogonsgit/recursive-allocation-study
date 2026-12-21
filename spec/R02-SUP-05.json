@@ -1,0 +1,18 @@
+{
+  "study": "R02-SUP-05",
+  "driver_revision": "6f6afd5523aae58fc8fefc52d650735c8f416942",
+  "platform_revision": "e47d71b2dd245d69810d76deb47831aa1de5b5f8",
+  "entry": "SUP05/sup05.py",
+  "settings": "SUP05/settings.json",
+  "prompt_sources": [
+    "prompts/shared.json",
+    "prompts/SUP05.json"
+  ],
+  "records": [
+    "SUP05/formal-matrix.json",
+    "SUP05/model14.json",
+    "SUP05/selection.csv",
+    "SUP05/validation-matrix.json"
+  ],
+  "paper_selection": "All 640 test cells of the W/R/V factorial."
+}

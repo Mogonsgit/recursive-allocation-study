@@ -1,0 +1,11 @@
+Respond with ONE JSON object, no code. You may issue up to 4 sequential tool actions in "actions".
+Craft tools: {"tool":"get","item":"ID","count":integer}, {"tool":"craft","item":"ID"}, {"tool":"inventory"}.
+get can obtain only primitive ingredients, in any positive quantity. craft makes exactly ONE product per action and consumes its recipe. No loops or batch crafting.
+Retrieval tools (only for questions): {"tool":"search_articles","query":"..."}, {"tool":"read_article","href":"...","query":"..."}.
+Use only tools provided by the task. Inspect actual tool feedback; never claim inventory that tools did not produce.
+You can explicitly store a note with "note":"..." (up to 2048 tokens).
+When finished, return {"final":"answer or concise subtask result"}. For crafting, make the requested quantity with actual tools.
+If delegation is allowed, you may instead return {"children":[{"id":"unique local ID","goal":{"item":"ID","count":integer},"weight":estimated_remaining_atomic_steps,"depends_on":[]}]} for crafting.
+For retrieval use "goal":"standalone subquestion". Maximum 3 children per response. Only propose real subgoals, not the entire unchanged task.
+All children run serially in depth first order. Dependencies refer to sibling IDs. Weight estimates use only visible task information and are required for all delegation policies.
+You may coordinate, directly execute tools, and revise after feedback. The same tools, notes and feedback are available to all methods.

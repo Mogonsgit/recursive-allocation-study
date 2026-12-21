@@ -1,0 +1,18 @@
+{
+  "study": "R02-SUP-06",
+  "driver_revision": "4a376fb9db27422f70ce1470973b5a82c7b22fef",
+  "platform_revision": "e47d71b2dd245d69810d76deb47831aa1de5b5f8",
+  "entry": "SUP06/sup06.py",
+  "settings": "SUP06/settings.json",
+  "prompt_sources": [
+    "prompts/shared.json",
+    "prompts/SUP06.json"
+  ],
+  "records": [
+    "SUP06/formal-matrix.json",
+    "SUP06/model14.json",
+    "SUP06/selection.csv",
+    "SUP06/validation-matrix.json"
+  ],
+  "paper_selection": "All 560 test cells, 14B only. F and G differ in the first root batch."
+}

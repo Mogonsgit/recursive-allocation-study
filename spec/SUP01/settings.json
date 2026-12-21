@@ -1,0 +1,6 @@
+{
+  "new_agent_evaluation_required": false,
+  "new_agent_calls": 0,
+  "reason": "Deterministic tool replay and ledger/score measurement; U2 original evaluation retained. No new semantic answers or changed labels. No materials.zip/requirements/results fabricated.",
+  "historical_judge": "Original scores and call sources retained, not a new evaluation"
+}

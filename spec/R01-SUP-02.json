@@ -1,0 +1,15 @@
+{
+  "study": "R01-SUP-02",
+  "driver_revision": "b75cb2d35c575765ddb4a7f36ea1972fc207d9d2",
+  "platform_revision": "e47d71b2dd245d69810d76deb47831aa1de5b5f8",
+  "entry": "SUP02/sup02.py",
+  "settings": "SUP02/settings.json",
+  "prompt_sources": [
+    "prompts/shared.json",
+    "prompts/SUP02.json"
+  ],
+  "records": [
+    "SUP02/formal-matrix.json"
+  ],
+  "paper_selection": "Only I1 test rows, 80 items x 4 methods, linked once in SUP-04."
+}
